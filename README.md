@@ -2,6 +2,8 @@
 
 A client-side Fabric mod for Minecraft 26.1.2 that places an asynchronous translation directly below each chat message.
 
+![Chat Translator demo](docs/assets/chattranslator_demo.gif)
+
 ## Configuration
 
 The first launch creates `config/chat_translator.json`:
