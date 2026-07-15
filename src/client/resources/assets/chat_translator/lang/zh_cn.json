@@ -1,0 +1,15 @@
+{
+  "chat_translator.permission.required": "Chat Translator：尚未允许将此服务器的聊天文本发送到翻译服务。",
+  "chat_translator.permission.enable": "[永久启用]",
+  "chat_translator.status.translating": "翻译中…",
+  "chat_translator.error.failed": "翻译失败",
+  "chat_translator.error.queue_full": "翻译队列已满",
+  "chat_translator.error.config": "Chat Translator 配置无效（悬停查看详情）",
+  "chat_translator.command.no_server": "Chat Translator：请先进入单人世界或服务器。",
+  "chat_translator.command.enabled": "已为 %s 永久启用 Chat Translator。",
+  "chat_translator.command.disabled": "已为 %s 停用 Chat Translator，并移除永久授权。",
+  "chat_translator.command.reloaded": "Chat Translator 配置已重新加载。",
+  "chat_translator.command.status": "Chat Translator — 全局：%s，后端：%s，语言：%s，服务器已授权：%s，进行中：%s，排队：%s",
+  "chat_translator.command.testing": "正在测试配置的翻译后端…",
+  "chat_translator.command.test_success": "翻译后端测试成功：%s"
+}

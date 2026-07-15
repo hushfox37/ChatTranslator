@@ -1,31 +1,23 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "chat_translator",
 	"version": "${version}",
-	"name": "Example Mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Chat Translator",
+	"description": "Translates chat messages directly beneath the original text.",
 	"authors": [
-		"Me!"
+		"hushfox"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
 	"license": "CC0-1.0",
-	"icon": "assets/modid/icon.png",
-	"environment": "*",
+	"icon": "assets/chat_translator/icon.png",
+	"environment": "client",
 	"entrypoints": {
-		"main": [
-			"com.example.ExampleMod"
-		],
 		"client": [
-			"com.example.client.ExampleModClient"
+			"com.hushfox.chattranslator.client.ChatTranslatorClient"
 		]
 	},
 	"mixins": [
-		"modid.mixins.json",
 		{
-			"config": "modid.client.mixins.json",
+			"config": "chat_translator.client.mixins.json",
 			"environment": "client"
 		}
 	],

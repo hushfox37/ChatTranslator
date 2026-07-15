@@ -1,0 +1,15 @@
+{
+  "chat_translator.permission.required": "Chat Translator: chat text is not allowed to leave this server yet.",
+  "chat_translator.permission.enable": "[Enable permanently]",
+  "chat_translator.status.translating": "Translating…",
+  "chat_translator.error.failed": "Translation failed",
+  "chat_translator.error.queue_full": "Translation queue is full",
+  "chat_translator.error.config": "Chat Translator configuration is invalid (hover for details)",
+  "chat_translator.command.no_server": "Chat Translator: join a world or server first.",
+  "chat_translator.command.enabled": "Chat Translator enabled permanently for %s.",
+  "chat_translator.command.disabled": "Chat Translator disabled for %s and its permission was removed.",
+  "chat_translator.command.reloaded": "Chat Translator configuration reloaded.",
+  "chat_translator.command.status": "Chat Translator — global: %s, provider: %s, language: %s, server allowed: %s, active: %s, queued: %s",
+  "chat_translator.command.testing": "Chat Translator is testing the configured provider…",
+  "chat_translator.command.test_success": "Chat Translator test succeeded: %s"
+}
