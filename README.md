@@ -46,3 +46,7 @@ Use JDK 25 or newer:
 ```shell
 ./gradlew build
 ```
+
+## License
+
+Copyright 2026 hushfox. Licensed under the [Apache License 2.0](LICENSE).

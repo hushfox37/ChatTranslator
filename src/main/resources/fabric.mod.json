@@ -7,7 +7,7 @@
 	"authors": [
 		"hushfox"
 	],
-	"license": "CC0-1.0",
+	"license": "Apache-2.0",
 	"icon": "assets/chat_translator/icon.png",
 	"environment": "client",
 	"entrypoints": {
