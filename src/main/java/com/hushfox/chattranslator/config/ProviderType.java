@@ -9,13 +9,16 @@ public enum ProviderType {
 
 	public static ProviderType parse(String value) {
 		if (value == null) {
-			throw new ConfigException("provider is required");
+			throw new ConfigException("provider is required", "chat_translator.config.error.provider_required");
 		}
 
 		try {
 			return valueOf(value.trim().toUpperCase(Locale.ROOT));
 		} catch (IllegalArgumentException exception) {
-			throw new ConfigException("provider must be openai, deepl, or libretranslate");
+			throw new ConfigException(
+				"provider must be openai, deepl, or libretranslate",
+				"chat_translator.config.error.provider_invalid"
+			);
 		}
 	}
 

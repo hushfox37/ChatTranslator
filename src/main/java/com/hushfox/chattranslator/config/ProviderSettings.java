@@ -17,6 +17,14 @@ public record ProviderSettings(
 		return new ProviderSettings("", "", "");
 	}
 
+	public static ProviderSettings defaults(ProviderType provider) {
+		return switch (provider) {
+			case OPENAI -> new ProviderSettings("https://api.openai.com/v1", "", "");
+			case DEEPL -> new ProviderSettings("https://api-free.deepl.com", "", "");
+			case LIBRETRANSLATE -> new ProviderSettings("http://localhost:5000", "", "");
+		};
+	}
+
 	private static String valueOrEmpty(String value) {
 		return value == null ? "" : value.trim();
 	}

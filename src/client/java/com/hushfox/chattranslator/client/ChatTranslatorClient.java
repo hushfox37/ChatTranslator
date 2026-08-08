@@ -35,4 +35,11 @@ public final class ChatTranslatorClient implements ClientModInitializer {
 			controller.chatCleared();
 		}
 	}
+
+	static ClientTranslationController controller() {
+		if (controller == null) {
+			throw new IllegalStateException("Chat Translator is not initialized");
+		}
+		return controller;
+	}
 }

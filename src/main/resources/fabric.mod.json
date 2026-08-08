@@ -13,6 +13,9 @@
 	"entrypoints": {
 		"client": [
 			"com.hushfox.chattranslator.client.ChatTranslatorClient"
+		],
+		"modmenu": [
+			"com.hushfox.chattranslator.client.ChatTranslatorModMenu"
 		]
 	},
 	"mixins": [
@@ -26,5 +29,9 @@
 		"minecraft": "~26.1.2",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": ">=18.0.0",
+		"cloth-config": ">=26.1.154"
 	}
 }

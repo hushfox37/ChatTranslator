@@ -7,8 +7,9 @@ public final class ConfigurationManager {
 	private final Path configPath;
 	private final Path permissionsPath;
 	private TranslatorConfig config;
+	private TranslatorConfig editableConfig;
 	private ServerPermissions permissions;
-	private String configError;
+	private ConfigException configError;
 
 	public ConfigurationManager(Path configDirectory) {
 		configPath = configDirectory.resolve("chat_translator.json");
@@ -18,12 +19,14 @@ public final class ConfigurationManager {
 	}
 
 	public synchronized boolean reload() {
+		editableConfig = null;
 		try {
 			TranslatorConfig candidateConfig = JsonFileStore.loadOrCreate(
 				configPath,
 				TranslatorConfig.class,
 				TranslatorConfig.defaults()
 			);
+			editableConfig = candidateConfig;
 			ServerPermissions candidatePermissions = JsonFileStore.loadOrCreate(
 				permissionsPath,
 				ServerPermissions.class,
@@ -34,7 +37,7 @@ public final class ConfigurationManager {
 			configError = null;
 			return true;
 		} catch (ConfigException exception) {
-			configError = exception.getMessage();
+			configError = exception;
 			return false;
 		}
 	}
@@ -44,7 +47,19 @@ public final class ConfigurationManager {
 	}
 
 	public synchronized Optional<String> configError() {
+		return Optional.ofNullable(configError).map(Throwable::getMessage);
+	}
+
+	public synchronized Optional<ConfigException> configFailure() {
 		return Optional.ofNullable(configError);
+	}
+
+	public synchronized TranslatorConfig editableConfig() {
+		return editableConfig == null ? TranslatorConfig.defaults() : editableConfig;
+	}
+
+	public synchronized void saveConfig(TranslatorConfig value) {
+		JsonFileStore.write(configPath, value);
 	}
 
 	public synchronized boolean isServerAllowed(String serverId) {

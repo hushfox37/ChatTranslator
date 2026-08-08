@@ -6,6 +6,19 @@ A client-side Fabric mod for Minecraft 26.1.2 that places an asynchronous transl
 
 ## Configuration
 
+The mod works without configuration-screen dependencies. Install both [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) to edit the common settings in game. Open Chat Translator from Mod Menu to configure:
+
+- whether automatic translation is enabled;
+- the OpenAI, DeepL, or LibreTranslate provider;
+- the target language;
+- the provider base URL, API key, and OpenAI model.
+
+Only the selected provider's settings are stored. Changing providers clears the previous credentials and fills the selected provider's default address. API keys are displayed and stored as plain text.
+
+The screen writes the form to disk first, then performs the same reload as `/chattranslate reload`. The result is shown at the top of the screen and in chat. Invalid values remain in the file, while the existing reload behavior keeps the last valid runtime configuration active. Pressing Escape or returning to Mod Menu discards unsaved form changes.
+
+Timeout, concurrency, and queue limits remain advanced JSON-only settings.
+
 The first launch creates `config/chat_translator.json`:
 
 ```json

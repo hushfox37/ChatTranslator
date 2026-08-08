@@ -25,11 +25,20 @@ public final class JsonFileStore {
 			}
 			T value = GSON.fromJson(Files.readString(path, StandardCharsets.UTF_8), type);
 			if (value == null) {
-				throw new ConfigException(path.getFileName() + " is empty");
+				throw new ConfigException(
+					path.getFileName() + " is empty",
+					"chat_translator.config.error.file_empty",
+					path.getFileName().toString()
+				);
 			}
 			return value;
 		} catch (IOException | JsonParseException exception) {
-			throw new ConfigException("Could not read " + path.getFileName(), exception);
+			throw new ConfigException(
+				"Could not read " + path.getFileName(),
+				exception,
+				"chat_translator.config.error.file_read",
+				path.getFileName().toString()
+			);
 		}
 	}
 
@@ -44,7 +53,12 @@ public final class JsonFileStore {
 				Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING);
 			}
 		} catch (IOException exception) {
-			throw new ConfigException("Could not write " + path.getFileName(), exception);
+			throw new ConfigException(
+				"Could not write " + path.getFileName(),
+				exception,
+				"chat_translator.config.error.file_write",
+				path.getFileName().toString()
+			);
 		}
 	}
 }

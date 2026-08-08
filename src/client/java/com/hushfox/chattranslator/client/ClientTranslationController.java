@@ -107,15 +107,35 @@ final class ClientTranslationController {
 		}
 	}
 
-	void reload() {
+	ReloadFeedback saveAndReload(TranslatorConfig value) {
+		try {
+			configuration.saveConfig(value);
+		} catch (ConfigException exception) {
+			return reportConfigFailure(exception);
+		}
+		return reload();
+	}
+
+	ReloadFeedback reload() {
 		if (!configuration.reload()) {
-			showConfigError();
-			return;
+			return reportConfigFailure(configuration.configFailure().orElse(null));
 		}
 
 		invalidateJobs();
 		configuration.config().ifPresent(this::replaceTranslationService);
-		hud.show(info("chat_translator.command.reloaded"));
+		Component message = info("chat_translator.command.reloaded");
+		hud.show(message);
+		return new ReloadFeedback(true, message);
+	}
+
+	TranslatorConfig editableConfig() {
+		return configuration.editableConfig();
+	}
+
+	Optional<ReloadFeedback> configurationFeedback() {
+		return configuration.configFailure().map(exception ->
+			new ReloadFeedback(false, configDetail(exception).copy().withStyle(ChatFormatting.DARK_RED))
+		);
 	}
 
 	void status() {
@@ -241,8 +261,15 @@ final class ClientTranslationController {
 	}
 
 	private void showConfigError() {
-		String message = configuration.configError().orElse("Configuration is unavailable");
-		hud.show(failure(message));
+		reportConfigFailure(configuration.configFailure().orElse(null));
+	}
+
+	private ReloadFeedback reportConfigFailure(ConfigException exception) {
+		Component detail = exception == null
+			? Component.translatable("chat_translator.config.error.unavailable")
+			: configDetail(exception);
+		hud.show(failure(detail));
+		return new ReloadFeedback(false, detail.copy().withStyle(ChatFormatting.DARK_RED));
 	}
 
 	private String indentation(String rendered, String body) {
@@ -274,11 +301,19 @@ final class ClientTranslationController {
 	}
 
 	private static Component failure(String detail) {
+		return failure(Component.literal(detail));
+	}
+
+	private static Component failure(Component detail) {
 		return Component.translatable("chat_translator.error.config")
 			.withStyle(style -> style
 				.withColor(ChatFormatting.DARK_RED)
-				.withHoverEvent(new HoverEvent.ShowText(Component.literal(detail)))
+				.withHoverEvent(new HoverEvent.ShowText(detail))
 			);
+	}
+
+	private static Component configDetail(ConfigException exception) {
+		return Component.translatable(exception.translationKey(), exception.translationArguments());
 	}
 
 	private static Throwable unwrap(Throwable error) {
